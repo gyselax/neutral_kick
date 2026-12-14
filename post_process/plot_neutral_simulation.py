@@ -5,11 +5,9 @@ import matplotlib.pyplot as plt
 import argparse
 import os
 
-import tools.plotting_tools_iz as plot_iz
 import tools.plotting_tools_neutrals as plot_neutrals
 import tools.plotting_tools_common as plot
 import tools.loading_tools_neutrals as load
-import tools.term as term
 
 if __name__ == '__main__':
 
