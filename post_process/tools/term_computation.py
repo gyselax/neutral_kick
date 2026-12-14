@@ -1,37 +1,5 @@
-import numpy as np
-
 import ADAS.dressing_cs as dcs
-import tools.sigma_v as sv
 import tools.distr_fct as dft
-
-
-def dress_kin_terms(common, simulations):
-    B_0 = common["B_0"]
-    T_0 = common["T_0"]
-    n_0 = common["n_0"]
-    sqrt_mi_me = common["sqrt_mi_me"]
-    dressed_sim = []
-    for sim in simulations:
-        norm_T = sim["T_e"]
-        # dressing of the cross sections
-        dressing_iz = dcs.iz_dressing(1., norm_T,
-                                      T_0=T_0, n_0=n_0,
-                                      B_0=B_0, sqrt_mi_me=sqrt_mi_me)
-        dressing_rad = dcs.rad_dressing(1., norm_T,
-                                        T_0=T_0, n_0=n_0,
-                                        B_0=B_0, sqrt_mi_me=sqrt_mi_me)
-        print(f"Dressing for ionization: {dressing_iz}")
-        print(f"Dressing for radiation: {dressing_rad}")
-        new_sim = {"T_e": sim["T_e"],
-                   "u_e": sim["u_e"],
-                   "f_e": sim["f_e"],
-                   "S_in_e": sim["S_in_e"] * dressing_iz,
-                   "S_sc_e": sim["S_sc_e"] * dressing_iz,
-                   "S_ej_e": sim["S_ej_e"] * dressing_iz,
-                   "S_rad": sim["S_rad"] * dressing_rad,
-                   "S_i": sim["S_i"] * dressing_iz}
-        dressed_sim.append(new_sim)
-    return dressed_sim
 
 
 def check_density_kin_terms(common, simulations):
@@ -71,7 +39,6 @@ def check_density_kin_terms(common, simulations):
 
 
 def get_kin_term(common, simulation):
-    # careful, simulation should be dressed
     v_pll = common["v_pll"]
     v_perp = common["v_perp"]
 

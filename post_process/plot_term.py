@@ -10,7 +10,7 @@ import tools.plotting_tools_common as plot
 if __name__ == '__main__':
 
     parser = argparse.ArgumentParser(
-        description="Just a plotter")
+        description="A very raw plotter, to plot 2d arrays")
     parser.add_argument("locations", nargs="+",
                         help="Some files")
     parser.add_argument("--show", action="store_true", help="Display figures")

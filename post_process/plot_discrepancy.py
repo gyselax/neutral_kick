@@ -4,11 +4,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import argparse
 import os
-import numpy as np
 
-import tools.plotting_tools_iz as plot_iz
+import tools.discrepancy_tools as discr_tools
 import tools.loading_tools as load
-import tools.term as term
+import tools.term_computation as term
 
 if __name__ == '__main__':
 
@@ -50,9 +49,9 @@ if __name__ == '__main__':
                  "fluid": fluid_source_term}
         comparison_terms.append(terms)
 
-    diff = plot_iz.get_discr_w_temp(common, comparison_terms)
-    plot_iz.plot_data_discr_w_temp(diff)
-    plot_iz.plot_discr_w_temp(diff)
+    diff = discr_tools.get_discr_w_temp(common, comparison_terms)
+    discr_tools.plot_data_discr_w_temp(diff)
+    discr_tools.plot_discr_w_temp(diff)
     # np.save(f"discr_{T_0}", diff)
 
     if SHOW_FIG:

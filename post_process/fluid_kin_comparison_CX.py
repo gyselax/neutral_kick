@@ -7,17 +7,10 @@ import argparse
 import tools.plotting_tools_cx as cx_tools
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Compare CX scan results"
-    )
-    parser.add_argument(
-        "locations", nargs="+",
-        help="Directories containing scan results"
-    )
-    parser.add_argument(
-        "--show", action="store_true",
-        help="Display figures"
-    )
+    parser = argparse.ArgumentParser(description="Compare CX scan results")
+    parser.add_argument("locations", nargs="+",
+                        help="Directories containing scan results")
+    parser.add_argument("--show", action="store_true", help="Display figures")
     args = parser.parse_args()
 
     locations = [Path(loc) for loc in args.locations]
@@ -25,10 +18,8 @@ if __name__ == "__main__":
     if len(locations) not in (1, 2):
         parser.error("Provide either one or two locations.")
 
-    scans = [
-        (location, cx_tools.load_scan_cx(location))
-        for location in locations
-    ]
+    scans = [(location, cx_tools.load_scan_cx(location))
+             for location in locations]
 
     if len(scans) == 1:
         cx_tools.plot_single_location_cx(*scans[0][1])
@@ -37,5 +28,3 @@ if __name__ == "__main__":
 
     if args.show:
         plt.show()
-    else:
-        plt.close("all")

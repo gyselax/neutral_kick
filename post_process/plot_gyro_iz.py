@@ -8,7 +8,7 @@ import os
 import tools.plotting_tools_iz as plot_iz
 import tools.plotting_tools_common as plot
 import tools.loading_tools as load
-import tools.term as term
+import tools.term_computation as term
 
 if __name__ == '__main__':
 
