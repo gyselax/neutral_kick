@@ -85,7 +85,9 @@ public:
     serialize_array(m_grid_mu, dir + "/mu_grid.bin");
     m_iz_in.serialize_kernel(dir + "/G_N_in.bin");
     m_iz_sc.serialize_kernel(dir + "/G_N_sc.bin");
+    m_iz_sc.serialize_grid(dir + "/u_arr_sc.bin");
     m_iz_ej.serialize_kernel(dir + "/G_N_ej.bin");
+    m_iz_ej.serialize_grid(dir + "/u_arr_ej.bin");
 
     const double vperp_max = std::sqrt(2 * m_grid_mu[N_pt_mu - 1] * m_B_max);
     std::array<double, vperp_table_precision> vperp_table =

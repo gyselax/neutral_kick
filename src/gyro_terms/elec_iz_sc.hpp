@@ -131,6 +131,11 @@ struct Elec_IZ_sc {
              N_pt_vpll>
       m_G_N;
 
+  // the grid in norm_u
+  std::array<std::array<std::array<double, norm_u_precision>, N_pt_table>,
+             N_pt_vpll>
+      m_u_grid;
+
   // the vperp table on which the precomputation of the kernel is done
   std::array<double, N_pt_table> m_vperp_table;
 
@@ -165,9 +170,10 @@ struct Elec_IZ_sc {
         const double v_perp = m_vperp_table[i_vperp];
 
         // the grid in u depends on v to not integrate a bunch of zeros
+        m_u_grid[i_vpll][i_vperp] = create_u_arr_sc<norm_u_precision>(
+            v_pll, v_perp, norm_v_max, normalisation, neutrals);
         const std::array<double, norm_u_precision> norm_u_arr =
-            create_u_arr_sc<norm_u_precision>(v_pll, v_perp, norm_v_max,
-                                              normalisation, neutrals);
+            m_u_grid[i_vpll][i_vperp];
 
         for (unsigned int i_norm_u = 0; i_norm_u < norm_u_precision;
              i_norm_u++) {
@@ -333,6 +339,15 @@ struct Elec_IZ_sc {
 
     std::ofstream out(filename, std::ios::binary);
     out.write(reinterpret_cast<const char *>(m_G_N.data()), sizeof(m_G_N));
+    out.close();
+  }
+
+  void serialize_grid(std::string filename) const {
+    /* Dump the grid in norm_u to a binary file */
+
+    std::ofstream out(filename, std::ios::binary);
+    out.write(reinterpret_cast<const char *>(m_u_grid.data()),
+              sizeof(m_u_grid));
     out.close();
   }
 
