@@ -56,40 +56,10 @@ if __name__ == '__main__':
         source_i_vperpth.append(sim["S_i"][:, i_perp_th])
         T_N_arr.append(T_N)
 
-    plot_neutrals.plot_comparison_source_terms(
-        source_e_vperp0, source_e_vperpth, T_N_arr, v_pll_grid, "S_e")
-    plt.savefig("pdf_plots/source_e_neutral_scan.pdf")
-    plot_neutrals.plot_comparison_source_terms(
-        source_i_vperp0, source_i_vperpth, T_N_arr, v_pll_grid, "S_i")
-    plt.savefig("pdf_plots/source_i_neutral_scan.pdf")
-
-    # plot.plot_heatmaps(f_e, f_i, sim["S_i"],
-    #                    v_pll_grid, mu_grid, "e", "S_i")
-    # plot.plot_heatmaps(f_e, f_i, sim["S_e"],
-    #                    v_pll_grid, mu_grid, "e", "S_e")
-    #
-    # plot_neutrals.plot_kinetic_terms_mu(common, sim)
-    # plot_neutrals.plot_kinetic_terms_vperp(common, sim)
-    #
-    # plot_neutrals.plot_GN_in(
-    #     common["G_N_in"], v_pll_grid, common["v_perp_table"], "lin", 0)
-    # plot_neutrals.plot_GN_curves(
-    #     common["G_N_sc"], v_pll_grid, common["v_perp_table"], "G_N_sc")
-    # plot_neutrals.plot_GN_curves(
-    #     common["G_N_ej"], v_pll_grid, common["v_perp_table"], "G_N_ej")
-    #
-    # S_I = term.get_kin_term(common, sim)
-    # fluid_source_term = term.get_fluid_term(common, sim)
-    # terms = {"T_e": norm_T * T_0,
-    #          "u_e": norm_u,
-    #          "f_e": f_e,
-    #          "kin": S_I,
-    #          "fluid": fluid_source_term}
-    #
-    # plot_iz.compare_kin_fluid_2plots(common, terms, linthresh=1e-7)
-    # plot_iz.compare_kin_fluid_4plots(common, terms, linthresh=1e-7)
-    # plot_iz.plot_3_regions_vperp(common, terms, linthresh=1e-7)
-    # plot_iz.plot_3_regions_vpll(common, terms, linthresh=1e-7)
+    plot_neutrals.plot_comparison_source_terms(source_e_vperp0, source_e_vperpth,
+                                               source_i_vperp0, source_i_vperpth,
+                                               T_N_arr, v_pll_grid)
+    plt.savefig("pdf_plots/neutral_scan.pdf")
 
     if SHOW_FIG:
         plt.show()

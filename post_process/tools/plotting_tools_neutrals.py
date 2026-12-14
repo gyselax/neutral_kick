@@ -355,7 +355,29 @@ def plot_source_term_scan(ax, source_terms, T_N_arr, v_arr,
     ax.grid(True, alpha=0.25)
 
 
-def plot_comparison_source_terms(source_terms_0, source_terms_th, T_N_arr, v_arr, title="S_e"):
+def plot_comparison_source_terms(source_terms_e_0, source_terms_e_th,
+                                 source_terms_i_0, source_terms_i_th,
+                                 T_N_arr, v_arr):
+    tools._set_plot_style()
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9),
+                             sharex=True, constrained_layout=True)
+    T_N_arr = np.asarray(T_N_arr)
+    norm = plt.Normalize(T_N_arr.min(), T_N_arr.max())
+    datasets = [(source_terms_e_0, r"$S_e(v_\perp=0)$"),
+                (source_terms_e_th, r"$S_e(v_\perp=v_{T_0})$"),
+                (source_terms_i_0, r"$S_i(v_\perp=0)$"),
+                (source_terms_i_th, r"$S_i(v_\perp=v_{T_0})$")]
+
+    for ax, (source_terms, ylabel) in zip(axes.flat, datasets):
+        plot_source_term_scan(ax, source_terms, T_N_arr, v_arr,
+                              ylabel=ylabel, cmap="viridis", norm=norm)
+    sm = plt.cm.ScalarMappable(norm=norm, cmap="viridis")
+    fig.colorbar(sm, ax=axes, label=r"$T_N$")
+    return fig, axes
+
+
+def plot_comparison_source_terms_lin_log(source_terms_0, source_terms_th,
+                                         T_N_arr, v_arr, title="S_e"):
     tools._set_plot_style()
     fig, axes = plt.subplots(2, 2, figsize=(16, 10),
                              sharex=True, constrained_layout=True)
