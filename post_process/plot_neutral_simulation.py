@@ -55,19 +55,6 @@ if __name__ == '__main__':
             common["G_N_sc"], v_pll_grid, common["v_perp_table"], "G_N_sc")
         plot_neutrals.plot_GN_curves(
             common["G_N_ej"], v_pll_grid, common["v_perp_table"], "G_N_ej")
-        #
-        # S_I = term.get_kin_term(common, sim)
-        # fluid_source_term = term.get_fluid_term(common, sim)
-        # terms = {"T_e": norm_T * T_0,
-        #          "u_e": norm_u,
-        #          "f_e": f_e,
-        #          "kin": S_I,
-        #          "fluid": fluid_source_term}
-        #
-        # plot_iz.compare_kin_fluid_2plots(common, terms, linthresh=1e-7)
-        # plot_iz.compare_kin_fluid_4plots(common, terms, linthresh=1e-7)
-        # plot_iz.plot_3_regions_vperp(common, terms, linthresh=1e-7)
-        # plot_iz.plot_3_regions_vpll(common, terms, linthresh=1e-7)
 
     if SHOW_FIG:
         plt.show()
