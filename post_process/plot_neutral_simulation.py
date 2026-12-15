@@ -54,5 +54,13 @@ if __name__ == '__main__':
         plot_neutrals.plot_GN_curves(
             common["G_N_ej"], v_pll_grid, common["v_perp_table"], "G_N_ej")
 
+        if common["u_arr_sc"] is not None:
+            u_arr_sc = common["u_arr_sc"]
+            u_arr_ej = common["u_arr_ej"]
+            plot_neutrals.plot_GN_curves_real_ugrid(
+                common["G_N_sc"], u_arr_sc, v_pll_grid, common["v_perp_table"], "G_N_sc")
+            plot_neutrals.plot_GN_curves_real_ugrid(
+                common["G_N_ej"], u_arr_ej, v_pll_grid, common["v_perp_table"], "G_N_ej")
+
     if SHOW_FIG:
         plt.show()

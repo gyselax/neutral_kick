@@ -80,7 +80,6 @@ if __name__ == '__main__':
 
             G_N_sc_scan.append(G_N_sc)
             G_N_ej_scan.append(G_N_ej)
-
             T_N_arr.append(common["T_N"])
 
         # Electron and ion source terms
@@ -91,18 +90,18 @@ if __name__ == '__main__':
         fig.suptitle(spatial_loc)
         fig.savefig(f"pdf_plots/neutral_scan_{spatial_loc}.pdf")
 
-        # Neutral distributions at selected velocities
+        # G_N wrt to temperature at selected velocities
         neutral_scan.plot_GN_at_v(np.asarray(G_N_sc_scan),
                                   np.asarray(G_N_ej_scan),
                                   i_pll_0, i_perp_0,
                                   T_N_arr, u_arr,
-                                  r"$(v_\parallel, v_\perp)=(0,0)$")
+                                  r"$G^N$ at $(v_\parallel, v_\perp)=(0,0)$")
 
         neutral_scan.plot_GN_at_v(np.asarray(G_N_sc_scan),
                                   np.asarray(G_N_ej_scan),
                                   i_pll_th, i_perp_th,
                                   T_N_arr, u_arr,
-                                  r"$(v_\parallel, v_\perp)=(v_T,v_T)$")
+                                  r"$G^N$ at $$(v_\parallel, v_\perp)=(v_T,v_T)$")
 
     if args.show:
         plt.show()

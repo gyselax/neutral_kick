@@ -37,7 +37,18 @@ def get_neutrals_common_data(parent_dir):
     G_N_ej = np.fromfile(parent_dir / "G_N_ej.bin",
                          dtype=np.float64).reshape((N_vpll, N_vperp_table, N_u))
 
+    try:
+        u_arr_sc = np.fromfile(parent_dir / "u_arr_sc.bin",
+                               dtype=np.float64).reshape((N_vpll, N_vperp_table, N_u))
+        u_arr_ej = np.fromfile(parent_dir / "u_arr_ej.bin",
+                               dtype=np.float64).reshape((N_vpll, N_vperp_table, N_u))
+    except FileNotFoundError:
+        print("Could not load the grid in norm_u")
+        u_arr_ej = None
+        u_arr_sc = None
+
     return {"G_N_in": G_N_in, "G_N_sc": G_N_sc, "G_N_ej": G_N_ej,
+            "u_arr_sc": u_arr_sc, "u_arr_ej": u_arr_ej,
             "v_pll_grid": v_pll_grid, "mu_grid": mu_grid,
             "v_perp_table": v_perp_table,
             "N_vpll": N_vpll, "N_mu": N_mu, "N_u": N_u,

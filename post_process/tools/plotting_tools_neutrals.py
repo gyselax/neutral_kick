@@ -323,3 +323,49 @@ def plot_GN_curves(G_N, v_pll, v_perp, title):
 
     plt.tight_layout()
     return fig
+
+
+def plot_GN_curves_real_ugrid(G_N, u_arr, v_pll, v_perp, title):
+    fig, (ax_pll, ax_perp) = plt.subplots(1, 2, figsize=(14, 5))
+
+    i_perp_0 = np.argmin(np.abs(v_perp))
+    i_pll_0 = np.argmin(np.abs(v_pll))
+
+    norm_pll = plt.Normalize(v_pll[i_pll_0], v_pll.max())
+    norm_perp = plt.Normalize(v_perp.min(), v_perp.max())
+
+    cmap_pll = plt.colormaps["viridis"]
+    cmap_perp = plt.colormaps["plasma"]
+
+    for i, vp in enumerate(v_pll):
+        ax_pll.plot(u_arr[i, i_perp_0, :], G_N[i, i_perp_0, :],
+                    color=cmap_pll(norm_pll(vp)),
+                    linewidth=1.2, alpha=0.8)
+
+    ax_pll.set_xlabel("norm u")
+    ax_pll.set_ylabel(r"$G_N$")
+    ax_pll.set_title(rf"{title}: $v_\perp = {v_perp[i_perp_0]:.3g}$")
+    ax_pll.grid(True, alpha=0.3)
+
+    sm_pll = plt.cm.ScalarMappable(cmap=cmap_pll, norm=norm_pll)
+    sm_pll.set_array([])
+    cbar_pll = fig.colorbar(sm_pll, ax=ax_pll)
+    cbar_pll.set_label(r"$v_\parallel$")
+
+    for j, vp in enumerate(v_perp):
+        ax_perp.plot(u_arr[i_pll_0, j, :], G_N[i_pll_0, j, :],
+                     color=cmap_perp(norm_perp(vp)),
+                     linewidth=1.2, alpha=0.8)
+
+    ax_perp.set_xlabel("norm u")
+    ax_perp.set_ylabel(r"$G_N$")
+    ax_perp.set_title(rf"{title}: $v_\parallel = {v_pll[i_pll_0]:.3g}$")
+    ax_perp.grid(True, alpha=0.3)
+
+    sm_perp = plt.cm.ScalarMappable(cmap=cmap_perp, norm=norm_perp)
+    sm_perp.set_array([])
+    cbar_perp = fig.colorbar(sm_perp, ax=ax_perp)
+    cbar_perp.set_label(r"$v_\perp$")
+
+    plt.tight_layout()
+    return fig

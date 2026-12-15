@@ -63,10 +63,10 @@ def plot_GN_at_v(G_N_sc, G_N_ej, i_pll, i_perp, T_N_arr, u_arr, cmap="viridis",
 
     plot_quantity_wrt_TN(axs[0], G_N_sc[:, i_pll, i_perp, :],
                          T_N_arr, u_arr,
-                         xlabel=r"$u$", ylabel=r"$G_{N,\mathrm{sc}}$")
+                         xlabel=r"$i_u$", ylabel=r"$G_{N,\mathrm{sc}}$")
     plot_quantity_wrt_TN(axs[1], G_N_ej[:, i_pll, i_perp, :],
                          T_N_arr, u_arr,
-                         xlabel=r"$u$", ylabel=r"$G_{N,\mathrm{ej}}$")
+                         xlabel=r"$i_u$", ylabel=r"$G_{N,\mathrm{ej}}$")
 
     sm = plt.cm.ScalarMappable(norm=norm, cmap="viridis")
     fig.colorbar(sm, ax=axs, label=r"$T_N$")
