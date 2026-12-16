@@ -27,9 +27,9 @@ and the coverage information with the `-DCOVERAGE=ON` option.
 Some sample executables will be in the `bin` directory.
 For instance:
 ```
-./scan_neutrals
+./scan_neutrals # for a scan in neutrals temperature
 # or
-./time_evolution
+./compute_neutrals # for one neutral temperature
 ```
 execute a simulation with neutrals, ions and electrons.
 For more refined studies, some more fine-grained simulations
@@ -37,7 +37,7 @@ are available, like:
 ```
 # ionization
 ./compute_G_N # for the precomputations
-./compute_gyro_iz # for the source terms
+./compute_gyro_iz # for the source terms (ionization)
 # charge exchange
 ./compute_gyro_CX # for charge exchange
 ```
