@@ -1,0 +1,37 @@
+name: Binary Regression Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          lfs: true
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ make
+
+      - name: Build
+        run: |
+          cmake -B build -DDEBUG=ON
+          cmake --build build
+
+      - name: Verify reference files
+        run: |
+          git lfs ls-files
+          ls -lh tests/reference/
+
+      - name: Run regression test
+        run: |
+          cp ./tests/regression_test.sh ./build/tests
+          cd ./build/tests
+          ./regression_test.sh
+

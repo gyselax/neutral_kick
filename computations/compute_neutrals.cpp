@@ -46,9 +46,9 @@ int main() {
 
   neutrals.precompute_all(out);
 
-  neutrals.serialize();
-
   std::string neutral_dir = "NEUTRALS_" + std::to_string(T_N);
+  neutrals.serialize(neutral_dir);
+
   std::ofstream param_file(neutral_dir + "/input.yaml");
   neutrals.output_params(param_file);
   param_file.close();
