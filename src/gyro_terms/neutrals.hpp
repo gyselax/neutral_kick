@@ -78,9 +78,10 @@ public:
     file << "N_vperp_table: " << vperp_table_precision << "\n";
   }
 
-  void serialize() {
-    std::string dir = "NEUTRALS_" + std::to_string(m_neutrals.temperature);
-    std::filesystem::create_directories(dir);
+  void serialize(std::string dir) {
+    if (!std::filesystem::exists(dir)) {
+      std::filesystem::create_directories(dir);
+    }
     serialize_array(m_grid_vpll, dir + "/v_pll_grid.bin");
     serialize_array(m_grid_mu, dir + "/mu_grid.bin");
     m_iz_in.serialize_kernel(dir + "/G_N_in.bin");
