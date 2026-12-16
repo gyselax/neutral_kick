@@ -9,13 +9,15 @@ add_executable(test_dressing test_dressing.cpp)
 add_executable(test_vperp_computation test_vperp_computation.cpp)
 add_executable(test_wperp_convergence test_wperp_convergence.cpp)
 add_executable(test_vperp_convergence test_vperp_convergence.cpp)
+add_executable(regression_test regression_test.cpp)
 
 set(tests test_distr_fct test_cross_section
           cx_check iz_check
           test_GN test_norm
           test_iz_fluid test_dressing
           test_vperp_computation test_wperp_convergence
-          test_vperp_convergence)
+          test_vperp_convergence
+          regression_test)
 
 set(src utils physical_quantities
         fluid_terms gyro_terms)

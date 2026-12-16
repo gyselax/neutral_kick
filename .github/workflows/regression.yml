@@ -1,0 +1,25 @@
+name: Binary Regression Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          cmake -B build
+          cmake --build build
+
+      - name: Run regression test
+        run: |
+          cp ./tests/regression_test.sh ./build/tests
+          cd ./build/tests
+          ./regression_test.sh
+
