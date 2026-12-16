@@ -53,3 +53,6 @@ export PYTHONPATH=$PYTHONPATH:$PWD
 
 Matthieu Protais
 
+For any usage of this module or of this code in general, please
+cite the following article: [DOI: 10.48550](https://doi.org/10.48550/arXiv.2610.15090).
+
