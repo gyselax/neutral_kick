@@ -21,7 +21,7 @@ jobs:
 
       - name: Build
         run: |
-          cmake -B build
+          cmake -B build -DDEBUG=ON
           cmake --build build
 
       - name: Verify reference files
