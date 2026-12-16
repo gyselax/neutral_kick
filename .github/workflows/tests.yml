@@ -23,8 +23,9 @@ jobs:
           sudo apt-get install -y cmake g++ make
 
       - name: Build
-        run: cmake -B build -DDEBUG=${{ matrix. debug }}
-        run: cmake --build build
+        run: |
+          cmake -B build -DDEBUG=${{ matrix. debug }}
+          cmake --build build
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
