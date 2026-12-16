@@ -2,7 +2,15 @@
 
 set -e
 
+
+echo "Working directory: $(pwd)"
+
+echo "Checking reference files:"
+ls -lh ../../tests/reference/
+
+echo "Launching executable..."
 ./regression_test
+echo "Executable finished successfully."
 
 if ! cmp -s G_N_in.bin ../../tests/reference/G_N_in.bin; then
     echo "G_N_in not matching"
