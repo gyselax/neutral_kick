@@ -6,11 +6,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # find_package(OpenMP REQUIRED)
+# add_compile_options(-fopenmp)
 
-add_compile_options(-fopenmp -Wall -Wpedantic -Wextra -g)
+add_compile_options(-Wall -Wpedantic -Wextra -g)
 
 add_compile_options(-O3)
-# add_compile_options(-O0)
 
 option(DEBUG "Enable debug options" OFF)
 if(DEBUG)
@@ -18,6 +18,7 @@ if(DEBUG)
         -fsanitize=address,undefined
         -fno-omit-frame-pointer)
     add_link_options(-fsanitize=address,undefined)
+    add_compile_options(-O0)
 endif()
 
 option(COVERAGE "Enable code coverage" OFF)
