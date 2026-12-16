@@ -126,14 +126,14 @@ public:
         << std::endl;
   }
 
-  template <std::size_t N_r, std::size_t N_theta, std::size_t N_phi>
+  template <std::size_t N_phi, std::size_t N_r, std::size_t N_theta>
   void compute_sources(
-      FullGyroDft<N_r, N_theta, N_phi, N_pt_vpll, N_pt_mu> &elec_term,
-      FullGyroDft<N_r, N_theta, N_phi, N_pt_vpll, N_pt_mu> &ion_term,
-      FullGyroDft<N_r, N_theta, N_phi, N_pt_vpll, N_pt_mu> const &f_e,
-      FullGyroDft<N_r, N_theta, N_phi, N_pt_vpll, N_pt_mu> const &f_i,
-      Space_array<N_r, N_theta, N_phi> const &B,
-      Space_array<N_r, N_theta, N_phi> const &neutral_density) {
+      FullGyroDft<N_phi, N_r, N_theta, N_pt_vpll, N_pt_mu> &elec_term,
+      FullGyroDft<N_phi, N_r, N_theta, N_pt_vpll, N_pt_mu> &ion_term,
+      FullGyroDft<N_phi, N_r, N_theta, N_pt_vpll, N_pt_mu> const &f_e,
+      FullGyroDft<N_phi, N_r, N_theta, N_pt_vpll, N_pt_mu> const &f_i,
+      Space_array<N_phi, N_r, N_theta> const &B,
+      Space_array<N_phi, N_r, N_theta> const &neutral_density) {
 
     for (std::size_t i_phi = 0; i_phi < N_phi; i_phi++) {
       for (std::size_t i_r = 0; i_r < N_r; i_r++) {
