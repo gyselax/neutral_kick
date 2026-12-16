@@ -3,6 +3,7 @@
 #include <array>
 #include <cstddef>
 #include <omp.h>
+#include <vector>
 
 #include "cross_sections.hpp"
 #include "distr_fct.hpp"
@@ -52,22 +53,24 @@ void ion_cx(GyroDistrFct<N_pt_vpll, N_pt_vperp> &out_pos,
   for (std::size_t iwpll = 0; iwpll < N_pt_vpll; ++iwpll) {
     for (std::size_t iwperp = 0; iwperp < N_pt_vperp; ++iwperp) {
       f_N_i[iwpll][iwperp] =
-          std::pow(ratio_vTi_vTN, 3) * _maxwellian_pll_perp_normalised(
-                                           v_pll_arr[iwpll] * ratio_vTi_vTN,
-                                           v_perp_arr[iwperp] * ratio_vTi_vTN,
-                                           1.0, neutrals.v_fluid_pll);
+          std::pow(ratio_vTi_vTN, 3) *
+          _maxwellian_pll_perp_normalised(v_pll_arr[iwpll] * ratio_vTi_vTN,
+                                          v_perp_arr[iwperp] * ratio_vTi_vTN,
+                                          1.0, neutrals.v_fluid_pll);
     }
   }
 
   // precomputation of G_CX
-  std::array<std::array<std::array<double, N_pt_vperp>, N_pt_vperp>, N_pt_vpll>
-      G_CX{};
+  std::vector<double> G_CX(N_pt_vpll * N_pt_vperp * N_pt_vperp, 0.0);
+  // std::array<std::array<std::array<double, N_pt_vperp>, N_pt_vperp>,
+  // N_pt_vpll>
+  //     G_CX{};
   const double dvpll = v_pll_arr[1] - v_pll_arr[0];
   for (std::size_t i_delta = 0; i_delta < N_pt_vpll; ++i_delta) {
     const double delta_vpll = i_delta * dvpll;
     for (std::size_t i_vperp = 0; i_vperp < N_pt_vperp; ++i_vperp) {
       for (std::size_t i_wperp = 0; i_wperp < N_pt_vperp; ++i_wperp) {
-        G_CX[i_delta][i_vperp][i_wperp] =
+        G_CX[(i_delta * N_pt_vperp + i_vperp) * N_pt_vperp + i_wperp] =
             compute_G_cx<8>(delta_vpll, v_perp_arr[i_vperp],
                             v_perp_arr[i_wperp], normalisation);
       }
@@ -89,7 +92,8 @@ void ion_cx(GyroDistrFct<N_pt_vpll, N_pt_vperp> &out_pos,
           double f_N_w = f_N_i[i_wpll][i_wperp];
           std::size_t delta_idx =
               std::abs(static_cast<int>(i_vpll) - static_cast<int>(i_wpll));
-          double G = G_CX[delta_idx][i_vperp][i_wperp];
+          double G =
+              G_CX[(delta_idx * N_pt_vperp + i_vperp) * N_pt_vperp + i_wperp];
           double w_perp = v_perp_arr[i_wperp];
           inner_integrand_pos[i_wperp] = w_perp * f_i_w * G;
           inner_integrand_neg[i_wperp] = w_perp * f_N_w * G;
