@@ -24,6 +24,9 @@ jobs:
           cmake -B build -DDEBUG=ON
           cmake --build build
 
+      - name: Install GDB
+        run: sudo apt-get install -y gdb
+
       - name: Verify reference files
         run: |
           git lfs ls-files
@@ -33,5 +36,6 @@ jobs:
         run: |
           cp ./tests/regression_test.sh ./build/tests
           cd ./build/tests
+          gdb -batch -ex run -ex bt --args ./regression_test
           ./regression_test.sh
 
